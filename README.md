@@ -43,6 +43,7 @@ AI agents are good at writing scene code and bad at knowing whether the result *
 - [`docs/lessons-learned.md`](docs/lessons-learned.md) — the failure log behind every rule
 - [`templates/beat-sheet.md`](templates/beat-sheet.md) — per-shot WHAT / WHY / WHAT THE VIEWER UNDERSTANDS
 - [`templates/timing-sheet.md`](templates/timing-sheet.md) — beats, keyword word-times, and shots as one contract
+- [`examples/hydroelectric-plant-beat-sheet.md`](examples/hydroelectric-plant-beat-sheet.md) — a filled-in beat sheet, including what the rejected first version got wrong
 
 ## Usage
 
