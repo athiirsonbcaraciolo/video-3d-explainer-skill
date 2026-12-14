@@ -19,7 +19,7 @@ AI agents are good at writing scene code and bad at knowing whether the result *
 |---|---|---|
 | A. Intake | Audience, goal, hook, duration, CTA — asked, not guessed | — |
 | B. Brief | Full script + beat-by-beat visual plan + timing sheet | Human approval before any scene code |
-| C. Stills-first | One still per beat (min. 5), read with human eyes | **No video render until stills pass** |
+| C. Stills-first | One still per beat (min. 5), read with human eyes; scene fiscal sweeps the timeline for collisions/framing | **No video render until stills + fiscal pass** |
 | D. Build | One continuous 3D world, deterministic `renderAt(t)`, grounded objects, articulated characters | Asset library, never hand-model per video |
 | E. Segment renders | Hook segment → hero segment → full render in resumable chunks | Max 2 re-renders per segment, then rethink |
 | F. Visual QA | Frames from the final MP4 checked against a human-eye checklist | **Auditor ≠ builder** |
@@ -44,6 +44,8 @@ AI agents are good at writing scene code and bad at knowing whether the result *
 - [`templates/beat-sheet.md`](templates/beat-sheet.md) — per-shot WHAT / WHY / WHAT THE VIEWER UNDERSTANDS
 - [`templates/timing-sheet.md`](templates/timing-sheet.md) — beats, keyword word-times, and shots as one contract
 - [`examples/hydroelectric-plant-beat-sheet.md`](examples/hydroelectric-plant-beat-sheet.md) — a filled-in beat sheet, including what the rejected first version got wrong
+- [`fiscal/`](fiscal/README.md) — **scene fiscal**: zero-dependency Node validator that sweeps the timeline before rendering and reports collisions (machine inside a wall, foot inside a bed), spawn-inside, text/label overlap, framing and narration-sync defects with frame numbers and corrections in metres; 17 known-answer tests
+- [`docs/scene-fiscal.md`](docs/scene-fiscal.md) — fiscal design: scene contract, anti-noise pair matrix, scoped exceptions, adaptive sampling, style packs, known limits
 
 ## Usage
 

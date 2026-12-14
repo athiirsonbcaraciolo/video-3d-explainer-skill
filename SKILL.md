@@ -58,6 +58,7 @@ Wait for approval or edits. A script change after approval restarts the brief.
 3. **Read every still with human eyes** against the QA checklist. Fix scene code, re-render only the affected still.
 4. Show the stills to the user when the brief promised a new look (new style/world/series). For routine videos in a proven world, the builder's own stills check is enough — but stills are saved and attached to delivery.
 5. **Stop rule:** if the same still fails 3 fix rounds, stop and rethink the shot. Do not keep patching the same frame.
+6. **Scene fiscal gate:** before any segment render, run the scene fiscal (`fiscal/`, design in `docs/scene-fiscal.md`) over the full timeline. Register every part with a proxy (OBB/capsule/sphere), role and assembly; load the style pack; declare exceptions only as pair + time window + max depth + reason. Exit ≠ 0 (a real ERROR episode: collision, spawn-inside, text/label overlap, subject out of frame, camera inside a structure, birth out of sync with the spoken word) blocks rendering exactly like a failed still. Warnings (near-miss clearance) are read and either fixed or consciously accepted. A part without a proxy is a coverage error, never silence. The fiscal proves absence of known geometric/screen defects in seconds; it never replaces the human-eye stills gate — story logic, appeal and taste are still judged by eyes.
 
 ### Stage D — Build (deterministic true 3D, from a library)
 
@@ -85,7 +86,7 @@ After the stills gate passes, render in segments — never a full render first:
 
 **Pixel-diff is NOT proof.** It may only confirm the camera moved.
 
-1. Renderer lint/check: 0 errors.
+1. Renderer lint/check: 0 errors. Scene fiscal re-run on the final timeline: 0 ERROR episodes.
 2. Extract frames from the FINAL assembled MP4 — one per beat plus 1-second pairs at the hero beat — and **read them with human eyes** against the checklist in `docs/qa-checklist.md`. Any fail blocks delivery.
 3. **Independent audit:** the builder never delivers its own verification as the final word. A different agent (or person) audits the final MP4 frame by frame and writes the defect list. Breaking defect → fix and re-render the affected chunk only, then re-audit that chunk.
 4. Report defects honestly in the delivery message, including what is still weakest.

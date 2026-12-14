@@ -17,7 +17,7 @@ Agentes de IA escrevem código de cena bem, mas não sabem dizer se o resultado 
 |---|---|---|
 | A. Intake | Público, objetivo, gancho, duração, CTA — perguntado, não chutado | — |
 | B. Brief | Roteiro completo + plano visual beat a beat + timing sheet | Aprovação humana antes de qualquer código de cena |
-| C. Stills primeiro | Um frame por beat (mín. 5), lido com olho humano | **Nenhum render de vídeo até os stills passarem** |
+| C. Stills primeiro | Um frame por beat (mín. 5), lido com olho humano; fiscal de cena varre a timeline atrás de colisão/enquadramento | **Nenhum render de vídeo até stills + fiscal passarem** |
 | D. Build | Um mundo 3D contínuo, `renderAt(t)` determinístico, objetos aterrados, personagens articulados | Biblioteca de assets, nunca modelar à mão por vídeo |
 | E. Renders por segmento | Segmento do gancho → segmento herói → render completo em chunks retomáveis | Máx. 2 re-renders por segmento, depois repensar |
 | F. QA visual | Frames do MP4 final conferidos numa checklist de olho humano | **Auditor ≠ construtor** |
@@ -41,6 +41,8 @@ Agentes de IA escrevem código de cena bem, mas não sabem dizer se o resultado 
 - [`docs/lessons-learned.md`](docs/lessons-learned.md) — o registro de falhas por trás de cada regra
 - [`templates/beat-sheet.md`](templates/beat-sheet.md) — por plano: O QUÊ / POR QUÊ / O QUE O ESPECTADOR ENTENDE
 - [`templates/timing-sheet.md`](templates/timing-sheet.md) — beats, tempos das palavras-chave e planos num contrato só
+- [`fiscal/`](fiscal/README.md) — **fiscal de cena**: validador Node sem dependência que varre a timeline antes do render e aponta colisão (máquina dentro do muro, pé dentro da cama), nascimento dentro de peça, texto/rótulo cobrindo assunto, enquadramento e sync com a narração, com frames e correção em metros; 17 testes de resposta conhecida
+- [`docs/scene-fiscal.md`](docs/scene-fiscal.md) — desenho do fiscal: contrato de cena, matriz de pares anti-ruído, exceções com escopo, amostragem adaptativa, pacotes por estilo, limites conhecidos
 
 ## Licença
 
